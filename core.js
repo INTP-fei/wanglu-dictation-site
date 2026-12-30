@@ -3,7 +3,7 @@ import { allWords as corpus } from './data.js';
 export const STATE_VERSION = 1;
 export const DEFAULT_SETTINGS = Object.freeze({
   dailyGoal: 50, theme: 'light', rate: 0.85, repeat: 1, interval: 2,
-  accent: 'en-GB', mode: 'speech', autoPlay: false, voiceURI: '',
+  accent: 'en-GB', mode: 'speech', autoPlay: false, voiceURI: '', studyRounds: 3,
 });
 
 const SPELLINGS = [
@@ -227,6 +227,7 @@ function validateSettings(raw = {}) {
   const settings = { ...DEFAULT_SETTINGS };
   if ('dailyGoal' in raw) settings.dailyGoal = integer(raw.dailyGoal, 1, 10000, '每日目标');
   if ('groupSize' in raw) settings.groupSize = integer(raw.groupSize, 1, 10000, '分组大小');
+  if ('studyRounds' in raw) settings.studyRounds = integer(raw.studyRounds, 1, 10, '先学轮数');
   if ('theme' in raw) {
     assert(['light', 'dark', 'system'].includes(raw.theme), '主题设置无效');
     settings.theme = raw.theme;
@@ -355,6 +356,7 @@ function validateStudyDraft(raw, wordMap) {
   assert(Array.isArray(raw.uncertain) && raw.uncertain.length === draft.wordIds.length
     && Array.from(raw.uncertain).every(value => typeof value === 'boolean'), '学习模糊标记格式或数量无效');
   draft.round = integer(raw.round, 1, 1000000, '学习轮次');
+  draft.targetRounds = integer(raw.targetRounds ?? 3, 1, 10, '计划学习轮数');
   assert(typeof raw.completed === 'boolean', '学习完成标记格式无效');
   assert(typeof raw.hidden === 'boolean', '学习遮挡标记格式无效');
   assert(Array.isArray(raw.seen) && raw.seen.length === draft.wordIds.length
@@ -372,12 +374,12 @@ function validateStudyDraft(raw, wordMap) {
 }
 
 /** A separate draft keeps studying from changing dictation scores or section coverage. */
-export function createStudyDraft(words, title, sectionId, mode = 'normal', now = new Date(), id = crypto.randomUUID()) {
+export function createStudyDraft(words, title, sectionId, mode = 'normal', now = new Date(), id = crypto.randomUUID(), targetRounds = 3) {
   assert(Array.isArray(words) && words.length > 0, '学习词条不能为空');
   const raw = { id, sectionId, title, mode, wordIds: words.map(word => word?.id), words,
     answers: words.map(() => ''), uncertain: words.map(() => false), activeIndex: 0,
     startedAt: validDate(now).toISOString(), elapsed: 0,
-    round: 1, completed: false, hidden: false, seen: words.map(() => false) };
+    round: 1, targetRounds, completed: false, hidden: false, seen: words.map(() => false) };
   return validateStudyDraft(raw, new Map());
 }
 

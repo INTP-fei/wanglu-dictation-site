@@ -1,6 +1,6 @@
 // The production build replaces this key with a hash of all application assets.
 // Bump the source key when testing changed assets directly with a local server.
-const CACHE = "wanglu-personal-91ada23ad7f2cade";
+const CACHE = "wanglu-personal-1cf3659110c0de5e";
 const ASSETS = [
   "./",
   "./index.html",

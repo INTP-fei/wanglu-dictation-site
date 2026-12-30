@@ -1579,6 +1579,10 @@ dialog .dialog-actions {
 .learning-guide summary { cursor: pointer; color: var(--accent); font-weight: 650; }
 .learning-guide p { margin: 12px 0; max-width: 900px; }
 .study-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+.study-head-actions { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.study-round-control { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.study-round-control select { min-height: 38px; padding: 6px 10px; }
+.study-round-setting small { color: var(--muted); }
 .study-card { padding: 30px; min-width: 0; }
 .study-card.study-uncertain { border-color: var(--accent); }
 .study-word-area { min-height: 195px; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 22px 0; }
@@ -1615,6 +1619,9 @@ dialog .dialog-actions {
 }
 @media (max-width: 1000px) { .study-layout { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
+  .study-head-actions { align-items: flex-end; gap: 8px; }
+  .study-round-control { font-size: 11px; }
+  .study-round-control select { min-height: 36px; padding: 5px 8px; }
   .study-card, .study-complete { padding: 20px 15px; }
   .study-word-area { min-height: 175px; }
   .study-navigation { gap: 6px; }

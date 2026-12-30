@@ -211,7 +211,7 @@ function shell(content) {
     page === "section" || page === "practice" || page === "result" || page === "study"
       ? "library"
       : page;
-  return `<aside class="sidebar"><a class="brand" href="#home" data-nav="home"><img src="./icon.svg" alt=""><div><strong>听见进步</strong><small>MY DICTATION SPACE</small></div></a><div class="nav-label">我的学习空间</div><nav class="nav" aria-label="主要导航">${navs.map(([id, ic, label]) => `<button data-nav="${id}" class="${active === id ? "active" : ""}" ${active === id ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span>${id === "review" && dueCount() ? `<span class="nav-badge">${dueCount()}</span>` : ""}</button>`).join("")}</nav><div class="sidebar-bottom"><div class="side-note">${icon("sound")}<b>每天一点，听见改变。</b>把听得懂的，变成写得对的。</div><div class="side-foot"><span class="dot"></span> 个人学习 · 本地保存</div></div></aside><div class="main-shell"><header class="topbar"><div class="mobile-logo"><img src="./icon.svg" alt="">听见进步</div><div class="breadcrumbs">我的学习空间 <span style="margin:0 10px">/</span> <strong>${navs.find((n) => n[0] === active)?.[2]}</strong></div><div class="top-actions"><button class="backup-header" data-action="backup-settings" title="查看 GitHub 备份状态"><span class="dot"></span><span data-backup-status>${esc(backupStatus.message)}</span></button>${button(icon("download") + " 备份数据", "export", "small")}<div class="avatar" title="我的听写空间">ME</div></div></header><main id="main" class="main">${storageMessage ? `<div class="notice warning">${esc(storageMessage)}</div>` : ""}${content}<footer class="footer">每一次认真听写，都算数。<br>语料来源：王陆语料库 · 仅供个人学习 &nbsp; / &nbsp; <a href="https://github.com/PipiTang233/wanglu-dictation-app" target="_blank" rel="noopener">原项目</a> · <a href="https://github.com/zyxlele/wanglu-dictation" target="_blank" rel="noopener">初始项目</a> · <a href="https://github.com/ielts-wanglu-dictation/ielts-wanglu-dictation.github.io" target="_blank" rel="noopener">本站源码</a></footer></main></div>`;
+  return `<aside class="sidebar"><a class="brand" href="#home" data-nav="home"><img src="./icon.svg" alt=""><div><strong>听见进步</strong><small>MY DICTATION SPACE</small></div></a><div class="nav-label">我的学习空间</div><nav class="nav" aria-label="主要导航">${navs.map(([id, ic, label]) => `<button data-nav="${id}" class="${active === id ? "active" : ""}" ${active === id ? 'aria-current="page"' : ""}>${icon(ic)}<span>${label}</span>${id === "review" && dueCount() ? `<span class="nav-badge">${dueCount()}</span>` : ""}</button>`).join("")}</nav><div class="sidebar-bottom"><div class="side-note">${icon("sound")}<b>每天一点，听见改变。</b>把听得懂的，变成写得对的。</div><div class="side-foot"><span class="dot"></span> 个人学习 · 本地保存</div></div></aside><div class="main-shell"><header class="topbar"><div class="mobile-logo"><img src="./icon.svg" alt="">听见进步</div><div class="breadcrumbs">我的学习空间 <span style="margin:0 10px">/</span> <strong>${navs.find((n) => n[0] === active)?.[2]}</strong></div><div class="top-actions"><button class="backup-header" data-action="backup-settings" title="查看 GitHub 备份状态"><span class="dot"></span><span data-backup-status>${esc(backupStatus.message)}</span></button>${button(icon("download") + " 备份数据", "export", "small")}<div class="avatar" title="我的听写空间">ME</div></div></header><main id="main" class="main">${storageMessage ? `<div class="notice warning">${esc(storageMessage)}</div>` : ""}${content}<footer class="footer">每一次认真听写，都算数。<br>语料来源：王陆语料库 · 仅供个人学习 &nbsp; / &nbsp; <a href="https://github.com/PipiTang233/wanglu-dictation-app" target="_blank" rel="noopener">原项目</a> · <a href="https://github.com/zyxlele/wanglu-dictation" target="_blank" rel="noopener">初始项目</a> · <a href="https://github.com/INTP-fei/wanglu-dictation-site" target="_blank" rel="noopener">网页发布仓库</a></footer></main></div>`;
 }
 function heading(kicker, title, subtitle, extra = "") {
   return `<div class="page-heading"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${subtitle}</p></div>${extra}</div>`;
@@ -360,7 +360,7 @@ function sectionPage() {
       ],
       ["book", hs.length, "次", "本节练习"],
     ]) +
-    `<div class="section-detail-grid"><section class="panel"><h2>设置这次练习</h2><p class="muted">按原始语料顺序，选择适合今天的练习量。</p><div class="field"><label for="batch-size">练习数量</label><select id="batch-size">${[...new Set([20, 50, 100, size])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===size?"selected":""}>${n===20?"轻量一组":n===50?"标准一组":n===100?"集中练习":"上次分组"} · ${n} 词</option>`).join("")}<option value="all">本节全部 · ${s.words.length} 词</option><option value="range">自选词序范围</option></select></div><div class="form-row"><div class="field"><label for="range-start">起始词序</label><input id="range-start" type="number" min="1" max="${s.words.length}" value="${start}"></div><div class="field"><label for="range-end">结束词序（自选范围时）</label><input id="range-end" type="number" min="1" max="${s.words.length}" value="${Math.min(start + size - 1, s.words.length)}"></div></div><div class="flex" style="margin-top:24px">${button(icon("book") + " 看词听音", "start-study", "primary")}${button(icon("play") + " 直接听写", "start-section")}${button(icon("shuffle") + " 乱序测试", "start-shuffle")}</div><p class="muted" style="font-size:11px;margin-top:12px">乱序仅打乱本次选定范围；Enter 下一题并播放，F2 重听，Alt+M 标记模糊（也支持 F4）。</p></section><section class="panel"><h2>独立听写趋势</h2><p class="muted">不含学后或看答案后的巩固练习</p>${chart(hs)}${independent.length > 1 ? `<p class="muted">较上次：${Math.round((last.correct / last.total) * 100 - (independent.at(-2).correct / independent.at(-2).total) * 100)} 个百分点</p>` : ""}</section></div><section style="margin-top:26px"><div class="section-header"><h2>本节练习记录</h2>${button("查看本节词表", "preview-words", "small")}</div>${recentTable(hs)}</section>` + learningGuide()
+    `<div class="section-detail-grid"><section class="panel"><h2>设置这次练习</h2><p class="muted">按原始语料顺序，选择适合今天的练习量。</p><div class="field"><label for="batch-size">练习数量</label><select id="batch-size">${[...new Set([20, 50, 100, size])].sort((a,b)=>a-b).map(n=>`<option value="${n}" ${n===size?"selected":""}>${n===20?"轻量一组":n===50?"标准一组":n===100?"集中练习":"上次分组"} · ${n} 词</option>`).join("")}<option value="all">本节全部 · ${s.words.length} 词</option><option value="range">自选词序范围</option></select></div><div class="form-row"><div class="field"><label for="range-start">起始词序</label><input id="range-start" type="number" min="1" max="${s.words.length}" value="${start}"></div><div class="field"><label for="range-end">结束词序（自选范围时）</label><input id="range-end" type="number" min="1" max="${s.words.length}" value="${Math.min(start + size - 1, s.words.length)}"></div></div><div class="field study-round-setting"><label for="study-rounds">先学轮数（看词听音）</label><select id="study-rounds" data-setting="studyRounds">${Array.from({length:10},(_,i)=>i+1).map(round=>"<option value=\""+round+"\" "+(round===state.settings.studyRounds?"selected":"")+">"+round+" 轮</option>").join("")}</select><small>完成设定轮数后再进入听写。</small></div><div class="flex" style="margin-top:24px">${button(icon("book") + " 看词听音", "start-study", "primary")}${button(icon("play") + " 直接听写", "start-section")}${button(icon("shuffle") + " 乱序测试", "start-shuffle")}</div><p class="muted" style="font-size:11px;margin-top:12px">乱序仅打乱本次选定范围；Enter 下一题并播放，F2 重听，Alt+M 标记模糊（也支持 F4）。</p></section><section class="panel"><h2>独立听写趋势</h2><p class="muted">不含学后或看答案后的巩固练习</p>${chart(hs)}${independent.length > 1 ? `<p class="muted">较上次：${Math.round((last.correct / last.total) * 100 - (independent.at(-2).correct / independent.at(-2).total) * 100)} 个百分点</p>` : ""}</section></div><section style="margin-top:26px"><div class="section-header"><h2>本节练习记录</h2>${button("查看本节词表", "preview-words", "small")}</div>${recentTable(hs)}</section>` + learningGuide()
   );
 }
 function learningGuide() {
@@ -374,19 +374,23 @@ function studyStatus(d) {
     return { key: 'testing', label: '听写进行中' };
   if (state.history.some(h => h.studyId === d.id && h.studyRound === d.round))
     return { key: 'tested', label: '本轮已听写' };
-  return d.completed ? { key: 'ready', label: '本轮已学完' } : { key: 'learning', label: '学习中' };
+  if (!d.completed) return { key: 'learning', label: '学习中' };
+  return d.round < d.targetRounds
+    ? { key: 'planned', label: `还需 ${d.targetRounds - d.round} 轮` }
+    : { key: 'ready', label: '可进入听写' };
 }
 function studyTaskRow(d) {
   const status = studyStatus(d), attrs = `data-id="${esc(d.id)}"`;
   const detail = status.key === 'learning'
     ? `已过 ${d.seen.filter(Boolean).length} / ${d.wordIds.length} 词 · 停在第 ${d.activeIndex + 1} 词`
-    : `${d.wordIds.length} 词 · ${status.key === 'ready' ? '可听写巩固或再学一轮' : status.key === 'testing' ? '已填答案已保存' : '可回看学习或开始新一组'}`;
-  return `<div class="study-task" data-study-id="${esc(d.id)}" data-study-status="${status.key}"><div><strong>${esc(d.title)}</strong><div class="muted">${status.label} · 第 ${d.round} 轮 · ${detail}</div></div><div class="flex">${status.key === 'testing' ? button('继续本组听写', 'resume', 'small soft') : ''}${button(status.key === 'learning' ? '继续学习' : '查看本组学习', 'study-resume', 'small', attrs)}${status.key === 'ready' ? button('本组听写', 'study-task-test', 'small soft', attrs) : ''}</div></div>`;
+    : `${d.wordIds.length} 词 · ${status.key === 'ready' ? '可进入听写巩固' : status.key === 'planned' ? `还需 ${d.targetRounds - d.round} 轮先学` : status.key === 'testing' ? '已填答案已保存' : '可回看学习或开始新一组'}`;
+  const nextRound = status.key === 'planned' ? button(`继续第 ${d.round + 1} 轮`, 'study-task-next-round', 'small soft', attrs) : '';
+  return `<div class="study-task" data-study-id="${esc(d.id)}" data-study-status="${status.key}"><div><strong>${esc(d.title)}</strong><div class="muted">${status.label} · 第 ${d.round} / ${d.targetRounds} 轮 · ${detail}</div></div><div class="flex">${status.key === 'testing' ? button('继续本组听写', 'resume', 'small soft') : ''}${status.key === 'learning' ? button('继续学习', 'study-resume', 'small', attrs) : ''}${nextRound}${status.key === 'ready' ? button('本组听写', 'study-task-test', 'small soft', attrs) : ''}${['tested', 'ready'].includes(status.key) ? button('查看学习', 'study-resume', 'small', attrs) : ''}</div></div>`;
 }
 function studyResumeStrip(sectionId = null) {
   const tasks = getStudyDrafts(state).filter(d => !sectionId || d.sectionId === sectionId);
   if (!tasks.length) return '';
-  const pending = tasks.filter(d => ['learning', 'testing'].includes(studyStatus(d).key));
+  const pending = tasks.filter(d => ['learning', 'testing', 'planned'].includes(studyStatus(d).key));
   const finished = tasks.filter(d => !['learning', 'testing'].includes(studyStatus(d).key));
   const shown = [...pending, ...finished].slice(0, 3);
   return `<section class="panel study-tasks"><div class="section-header"><div><h2>${sectionId ? '本节学习进度' : '继续学习'}</h2><p>各组分别保存；选择同一组会恢复位置，切换不会覆盖。</p></div>${button('全部学习进度 · ' + tasks.length, 'study-tasks', 'small text', sectionId ? `data-section="${esc(sectionId)}"` : '')}</div>${shown.map(studyTaskRow).join('')}</section>`;
@@ -402,7 +406,8 @@ function beginStudy(words, title, sectionId, mode = 'normal', options = {}) {
   suspend();
   let draft = findStudyDraft(state, words, sectionId, mode);
   if (!draft) {
-    draft = createStudyDraft(words, title, sectionId, mode);
+    draft = createStudyDraft(words, title, sectionId, mode, new Date(), undefined,
+      options.targetRounds ?? state.settings.studyRounds);
     draft.uncertain = words.map(w => Boolean(state.reviews[w.id]?.uncertain));
     if (options.parentStudyId) draft.parentStudyId = options.parentStudyId;
   } else if (options.parentStudyId && draft.id !== options.parentStudyId) {
@@ -452,9 +457,20 @@ function studyPage() {
   const uncertain = d.uncertain.filter(Boolean).length;
   const parent = studyById(d.parentStudyId);
   const parentLink = parent ? `<div class="resume-strip study-parent"><span>当前是「${esc(parent.title)}」的模糊词练习，整组进度已保留。</span>${button(icon('back') + ' 返回整组', 'study-parent', 'small')}</div>` : '';
-  const head = `<div class="session-head"><div><div class="eyebrow">LOOK. LISTEN. RECALL.</div><h1>${esc(d.title)}</h1><p>看词听音 · 第 ${d.round} 轮 · ${words.length} 词 · 学习进度自动保存</p></div>${button(icon('save') + ' 保存并退出', 'save-exit')}</div>`;
-  if (d.completed) return head + parentLink + `<section class="panel study-complete"><span class="chip green">第 ${d.round} 轮 · ${studyStatus(d).label}</span><h2>再回忆一次，然后给记忆一点时间。</h2><p>本组 ${words.length} 词 · 模糊 ${uncertain} 词。看过和听过不等于掌握，隔天再独立听写检查。</p><div class="flex">${button(icon('play') + (studyStatus(d).key === 'testing' ? ' 继续本组听写' : studyStatus(d).key === 'tested' ? ' 再次听写巩固' : ' 进入听写巩固'), 'study-test', 'primary')}${button('整组再学一轮', 'study-restart')}${button('只学模糊词', 'study-uncertain-only', '', uncertain ? '' : 'disabled')}${nextStudyBatch() ? button('学习下一组', 'study-next-batch') : ''}${button('返回概览', 'save-exit', 'text')}</div><p class="muted">本轮学习没有增加听写成绩或已掌握词数。进入听写后不带入抄写答案，成绩标记为“巩固练习”。</p></section>` + learningGuide();
-  return head + parentLink + `<div class="study-layout"><section class="panel study-card ${d.uncertain[d.activeIndex] ? 'study-uncertain' : ''}"><div class="flex space"><span class="chip">第 ${d.activeIndex + 1} / ${words.length} 词</span>${button(d.uncertain[d.activeIndex] ? '已标记模糊' : '模糊 / 不认识', 'study-uncertain', 'uncertain-toggle', `aria-pressed="${d.uncertain[d.activeIndex]}" title="Alt+M 或 F4，标记后安排复习"`)}</div><div class="study-word-area" aria-live="polite">${d.hidden ? '<h2 class="study-word">答案已遮住</h2><p class="muted">先听发音，试着回忆并拼写，再展开核对。</p>' : `<h2 id="study-word" class="study-word">${esc(w.text)}</h2><p class="study-phonetic">${esc(w.phonetic)}</p><p class="study-meaning">${esc(w.meaning)}</p>`}</div><div class="flex study-play">${button(icon('sound') + ' 重听 / 跟读', 'study-replay', 'primary')}${button(d.hidden ? '显示答案核对' : '遮词回忆', 'study-hide', '', `aria-pressed="${d.hidden}"`)}</div><label for="study-copy">${d.hidden ? '凭听音回忆拼写' : '边听边抄写（可选）'}</label><input id="study-copy" value="${esc(d.answers[d.activeIndex])}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${d.hidden ? '试着拼写，再展开核对…' : '跟读后抄写，或在纸上写…'}" enterkeyhint="next"><p class="study-copy-help muted">${d.hidden ? '只用于自查，不计成绩。' : '遮词时会清空当前抄写，便于重新回忆；再看答案后可自行核对。'}</p><div class="study-navigation">${button(icon('back') + ' 上一个', 'study-prev', '', d.activeIndex === 0 ? 'disabled' : '')}<span>${d.seen.filter(Boolean).length} / ${words.length} 已过</span>${button((d.activeIndex === words.length - 1 ? '完成本轮' : '下一个') + ' ' + icon('arrow'), 'study-next', 'primary')}</div><div class="progress-track"><span style="width:${100 * d.seen.filter(Boolean).length / words.length}%"></span></div></section><aside class="stack"><section class="panel"><h2>连接声音与拼写</h2><ol class="study-steps"><li>看词听音，留意重音和词尾。</li><li>跟读一遍，再抄写或默写。</li><li>遮词回忆；仍不熟悉就标记模糊。</li></ol><div class="flex">${button(icon(studyPlaying ? 'pause' : 'play') + (studyPlaying ? ' 停止听读' : ' 连续听读'), 'study-block')}${button(icon('settings') + ' 发音设置', 'audio-settings')}</div><div id="audio-status" class="audio-status" aria-live="polite">当前为合成语音 / 词典发音，不是教材原录音。</div><p class="muted">连续听读按发音设置中的重复次数与间隔播放，到本轮结束即停止。Alt+M 标记模糊／不认识。新标记安排在下个北京时间 06:00 起复习；已到期的词不推迟。不增加错误次数。</p></section><section class="panel study-shortcuts"><h3>流畅学习</h3><p><kbd>Enter</kbd> 从抄写框进入下一词并播放<br><kbd>Shift</kbd> + <kbd>Enter</kbd> 上一词<br><kbd>F2</kbd> / <kbd>Alt</kbd> + <kbd>R</kbd> 重听<br><kbd>Alt</kbd> + <kbd>M</kbd> / <kbd>F4</kbd> 模糊标记 · <kbd>Esc</kbd> 停止</p>${button(studyStatus(d).key === 'testing' ? '继续本组听写' : '直接进入听写巩固', 'study-test', 'small text')}</section></aside></div>` + learningGuide();
+  const roundOptions = Array.from({ length: 10 }, (_, index) => index + 1)
+    .map(round => `<option value="${round}" ${d.targetRounds === round ? 'selected' : ''}>${round} 轮</option>`).join('');
+  const head = `<div class="session-head"><div><div class="eyebrow">LOOK. LISTEN. RECALL.</div><h1>${esc(d.title)}</h1><p>看词听音 · 第 ${d.round} / ${d.targetRounds} 轮 · ${words.length} 词 · 学习进度自动保存</p></div><div class="study-head-actions"><label class="study-round-control" for="study-round-target"><span>先学轮数</span><select id="study-round-target" aria-label="设置先学轮数">${roundOptions}</select></label>${button(icon('save') + ' 保存并退出', 'save-exit')}</div></div>`;
+  if (d.completed) {
+    const remainingRounds = Math.max(0, d.targetRounds - d.round);
+    const nextAction = remainingRounds
+      ? button(`开始第 ${d.round + 1} 轮学习`, 'study-restart', 'primary')
+      : button(icon('play') + ' 进入听写巩固', 'study-test', 'primary');
+    const roundMessage = remainingRounds
+      ? `计划先学 ${d.targetRounds} 轮，还需 ${remainingRounds} 轮后才能进入听写。`
+      : `已完成计划的 ${d.targetRounds} 轮先学。现在可以进入听写巩固。`;
+    return head + parentLink + `<section class="panel study-complete"><span class="chip green">第 ${d.round} 轮 · ${studyStatus(d).label}</span><h2>${remainingRounds ? '这一组还需要再练几遍。' : '先学计划完成，接下来再听写。'}</h2><p>本组 ${words.length} 词 · 模糊 ${uncertain} 词。${roundMessage}</p><div class="flex">${nextAction}${remainingRounds ? '' : button('再多练一轮', 'study-restart')}${button('只学模糊词', 'study-uncertain-only', '', uncertain ? '' : 'disabled')}${nextStudyBatch() ? button('学习下一组', 'study-next-batch') : ''}${button('返回概览', 'save-exit', 'text')}</div><p class="muted">学习轮数会保存。进入听写后不带入抄写答案，成绩标记为“巩固练习”。</p></section>` + learningGuide();
+  }
+  return head + parentLink + `<div class="study-layout"><section class="panel study-card ${d.uncertain[d.activeIndex] ? 'study-uncertain' : ''}"><div class="flex space"><span class="chip">第 ${d.activeIndex + 1} / ${words.length} 词</span>${button(d.uncertain[d.activeIndex] ? '已标记模糊' : '模糊 / 不认识', 'study-uncertain', 'uncertain-toggle', `aria-pressed="${d.uncertain[d.activeIndex]}" title="Alt+M 或 F4，标记后安排复习"`)}</div><div class="study-word-area" aria-live="polite">${d.hidden ? '<h2 class="study-word">答案已遮住</h2><p class="muted">先听发音，试着回忆并拼写，再展开核对。</p>' : `<h2 id="study-word" class="study-word">${esc(w.text)}</h2><p class="study-phonetic">${esc(w.phonetic)}</p><p class="study-meaning">${esc(w.meaning)}</p>`}</div><div class="flex study-play">${button(icon('sound') + ' 重听 / 跟读', 'study-replay', 'primary')}${button(d.hidden ? '显示答案核对' : '遮词回忆', 'study-hide', '', `aria-pressed="${d.hidden}"`)}</div><label for="study-copy">${d.hidden ? '凭听音回忆拼写' : '边听边抄写（可选）'}</label><input id="study-copy" value="${esc(d.answers[d.activeIndex])}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${d.hidden ? '试着拼写，再展开核对…' : '跟读后抄写，或在纸上写…'}" enterkeyhint="next"><p class="study-copy-help muted">${d.hidden ? '只用于自查，不计成绩。' : '遮词时会清空当前抄写，便于重新回忆；再看答案后可自行核对。'}</p><div class="study-navigation">${button(icon('back') + ' 上一个', 'study-prev', '', d.activeIndex === 0 ? 'disabled' : '')}<span>${d.seen.filter(Boolean).length} / ${words.length} 已过</span>${button((d.activeIndex === words.length - 1 ? '完成本轮' : '下一个') + ' ' + icon('arrow'), 'study-next', 'primary')}</div><div class="progress-track"><span style="width:${100 * d.seen.filter(Boolean).length / words.length}%"></span></div></section><aside class="stack"><section class="panel"><h2>连接声音与拼写</h2><ol class="study-steps"><li>看词听音，留意重音和词尾。</li><li>跟读一遍，再抄写或默写。</li><li>遮词回忆；仍不熟悉就标记模糊。</li></ol><div class="flex">${button(icon(studyPlaying ? 'pause' : 'play') + (studyPlaying ? ' 停止听读' : ' 连续听读'), 'study-block')}${button(icon('settings') + ' 发音设置', 'audio-settings')}</div><div id="audio-status" class="audio-status" aria-live="polite">当前为合成语音 / 词典发音，不是教材原录音。</div><p class="muted">连续听读按发音设置中的重复次数与间隔播放，到本轮结束即停止。Alt+M 标记模糊／不认识。新标记安排在下个北京时间 06:00 起复习；已到期的词不推迟。不增加错误次数。</p></section><section class="panel study-shortcuts"><h3>流畅学习</h3><p><kbd>Enter</kbd> 从抄写框进入下一词并播放<br><kbd>Shift</kbd> + <kbd>Enter</kbd> 上一词<br><kbd>F2</kbd> / <kbd>Alt</kbd> + <kbd>R</kbd> 重听<br><kbd>Alt</kbd> + <kbd>M</kbd> / <kbd>F4</kbd> 模糊标记 · <kbd>Esc</kbd> 停止</p><p class="muted">完成计划的 ${d.targetRounds} 轮后，就可以进入听写。</p></section></aside></div>` + learningGuide();
 }
 async function playStudy() {
   if (page !== 'study' || !state.studyDraft || state.studyDraft.completed) return false;
@@ -895,7 +911,7 @@ function settingsPage() {
       "按自己的节奏，练习。",
       "先保存到本机，连接 GitHub 后自动备份到你的私有仓库。",
     ) +
-    `<div class="settings-grid"><section class="panel"><h2>听写与发音</h2>${audioFields()}<p class="muted" style="font-size:11px;margin-top:18px">本机语音由浏览器和系统提供；若未安装英语语音，将尝试在线备用源。短语优先合成语音。这里的发音不是原书配套录音。</p></section><div class="stack"><section id="github-backup-panel" class="panel">${backupPanel()}</section><section class="panel"><h2>我的学习偏好</h2><div class="form-row"><div class="field"><label for="set-dailyGoal">每日目标（词）</label><input id="set-dailyGoal" data-setting="dailyGoal" type="number" min="1" max="1000" value="${state.settings.dailyGoal}"></div><div class="field"><label for="set-theme">界面主题</label><select id="set-theme" data-setting="theme"><option value="light" ${state.settings.theme === "light" ? "selected" : ""}>浅色 · 安静书桌</option><option value="dark" ${state.settings.theme === "dark" ? "selected" : ""}>深色 · 夜间练习</option><option value="system" ${state.settings.theme === "system" ? "selected" : ""}>跟随系统</option></select></div></div></section><section class="panel"><h2>备份与迁移</h2><p class="muted" style="font-size:12px;margin-top:9px">文件备份包含练习历史、错词、设置、学习进度和听写草稿。即使未连接 GitHub，也可以随时导出或手动恢复。</p><div class="flex">${button(icon("download") + " 导出全部数据", "export", "primary")}${button(icon("upload") + " 导入数据", "import")}${button("导出错词 CSV", "export-words", "small")}</div><p class="muted" style="font-size:11px;margin-top:14px">兼容原项目 wl2 / wl3 的 {hist, wb} 备份；导入前自动下载当前数据备份。文件先在本地校验；连接 GitHub 后，导入的进度也会自动备份。</p></section><section class="panel"><h2>离线使用</h2><p class="muted" style="font-size:12px;margin-top:9px">首次联网打开后会缓存页面和全部语料。支持的浏览器可将本站添加到主屏幕。本机英语语音可离线使用；词典及在线备用发音仍需联网。</p>${button("刷新离线缓存", "update-cache", "small")}</section></div></div><section class="panel danger-zone"><h3>清空本机学习数据</h3><p class="muted" style="font-size:12px">仅清除此浏览器的数据，并断开 GitHub 备份连接；仓库中的备份保留。请先导出文件备份。</p>${button("清空数据…", "clear", "danger small")}</section>`
+    `<div class="settings-grid"><section class="panel"><h2>听写与发音</h2>${audioFields()}<p class="muted" style="font-size:11px;margin-top:18px">本机语音由浏览器和系统提供；若未安装英语语音，将尝试在线备用源。短语优先合成语音。这里的发音不是原书配套录音。</p></section><div class="stack"><section id="github-backup-panel" class="panel">${backupPanel()}</section><section class="panel"><h2>我的学习偏好</h2><div class="form-row"><div class="field"><label for="set-dailyGoal">每日目标（词）</label><input id="set-dailyGoal" data-setting="dailyGoal" type="number" min="1" max="1000" value="${state.settings.dailyGoal}"></div><div class="field"><label for="set-theme">界面主题</label><select id="set-theme" data-setting="theme"><option value="light" ${state.settings.theme === "light" ? "selected" : ""}>浅色 · 安静书桌</option><option value="dark" ${state.settings.theme === "dark" ? "selected" : ""}>深色 · 夜间练习</option><option value="system" ${state.settings.theme === "system" ? "selected" : ""}>跟随系统</option></select></div></div></section><section class="panel"><h2>先学轮数</h2><p class="muted" style="font-size:12px;margin-top:8px">新建看词听音任务时，先按设定轮数练习，再进入听写。每组也可以在学习页单独调整。</p><div class="field"><label for="set-studyRounds">每组先学轮数</label><select id="set-studyRounds" data-setting="studyRounds">${Array.from({length:10},(_,i)=>i+1).map(round=>"<option value=\""+round+"\" "+(round===state.settings.studyRounds?"selected":"")+">"+round+" 轮</option>").join("")}</select></div></section><section class="panel"><h2>备份与迁移</h2><p class="muted" style="font-size:12px;margin-top:9px">文件备份包含练习历史、错词、设置、学习进度和听写草稿。即使未连接 GitHub，也可以随时导出或手动恢复。</p><div class="flex">${button(icon("download") + " 导出全部数据", "export", "primary")}${button(icon("upload") + " 导入数据", "import")}${button("导出错词 CSV", "export-words", "small")}</div><p class="muted" style="font-size:11px;margin-top:14px">兼容原项目 wl2 / wl3 的 {hist, wb} 备份；导入前自动下载当前数据备份。文件先在本地校验；连接 GitHub 后，导入的进度也会自动备份。</p></section><section class="panel"><h2>离线使用</h2><p class="muted" style="font-size:12px;margin-top:9px">首次联网打开后会缓存页面和全部语料。支持的浏览器可将本站添加到主屏幕。本机英语语音可离线使用；词典及在线备用发音仍需联网。</p>${button("刷新离线缓存", "update-cache", "small")}</section></div></div><section class="panel danger-zone"><h3>清空本机学习数据</h3><p class="muted" style="font-size:12px">仅清除此浏览器的数据，并断开 GitHub 备份连接；仓库中的备份保留。请先导出文件备份。</p>${button("清空数据…", "clear", "danger small")}</section>`
   );
 }
 function render() {
@@ -1226,6 +1242,12 @@ const actions = {
   "start-study": () => startSection("normal", true),
   "study-resume": el => { const id = el.dataset.id || state.studyDraft?.id; if ($('#dialog').open) closeModal(); resumeStudy(id); },
   "study-tasks": el => studyTasksDialog(el.dataset.section),
+  "study-task-next-round": el => {
+    const draft = studyById(el.dataset.id);
+    if (!draft) return;
+    if (state.studyDraft?.id !== draft.id) state = activateStudyDraft(state, draft);
+    moveStudy('restart');
+  },
   "study-task-test": el => { const id = el.dataset.id; if ($('#dialog').open) closeModal(); studyTest(id); },
   "study-parent": () => resumeStudy(state.studyDraft.parentStudyId),
   "study-next": () => moveStudy('next'),
@@ -1470,9 +1492,22 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", (e) => {
   const el = e.target,
     key = el.dataset.setting;
+  if (el.id === "study-round-target") {
+    const value = Number(el.value);
+    if (!Number.isInteger(value) || value < 1 || value > 10) {
+      el.value = state.studyDraft.targetRounds;
+      toast("先学轮数应为 1–10 轮。");
+      return;
+    }
+    state.studyDraft.targetRounds = value;
+    state.settings.studyRounds = value;
+    persist();
+    render();
+    return;
+  }
   if (key) {
     let value = el.type === "checkbox" ? el.checked : el.value;
-    if (["rate", "repeat", "interval", "dailyGoal"].includes(key))
+    if (["rate", "repeat", "interval", "dailyGoal", "studyRounds"].includes(key))
       value = Number(value);
     if (
       key === "dailyGoal" &&
@@ -1480,6 +1515,11 @@ document.addEventListener("change", (e) => {
     ) {
       el.value = state.settings.dailyGoal;
       toast("每日目标应为 1–1000 的整数。");
+      return;
+    }
+    if (key === "studyRounds" && (!Number.isInteger(value) || value < 1 || value > 10)) {
+      el.value = state.settings.studyRounds;
+      toast("先学轮数应为 1–10 轮。");
       return;
     }
     state.settings[key] = value;
@@ -1612,3 +1652,5 @@ setInterval(checkStudyDay,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkStudyDay();});
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+
